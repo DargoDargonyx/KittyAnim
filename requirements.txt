@@ -1,0 +1,7 @@
+glcontext==3.1.0
+moderngl==5.13.0
+moderngl-window==3.1.1
+numpy==2.5.5
+pillow==13.0.0
+pyglet==2.1.19
+pyglm==2.8.4
