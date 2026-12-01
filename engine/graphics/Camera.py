@@ -10,7 +10,7 @@ def normalize(v):
 # Camera
 class Camera:
     def __init__(self):
-        self.position = np.array([5, 8, 16], dtype='f4')
+        self.pos = np.array([5, 8, 16], dtype='f4')
         self.target = np.array([0, 0, 0], dtype='f4')
         self.up = np.array([0, 1, 0], dtype='f4')
         self.fov = math.radians(60)
@@ -18,7 +18,7 @@ class Camera:
         self.far = 100.0
 
     def view_matrix(self):
-        forward = normalize(self.target - self.position)
+        forward = normalize(self.target - self.pos)
         right = normalize(np.cross(forward, self.up))
         up = np.cross(right, forward)
 
@@ -26,9 +26,9 @@ class Camera:
         view[0, :3] = right
         view[1, :3] = up
         view[2, :3] = -forward
-        view[0, 3] = -np.dot(right, self.position)
-        view[1, 3] = -np.dot(up, self.position)
-        view[2, 3] = np.dot(forward, self.position)
+        view[0, 3] = -np.dot(right, self.pos)
+        view[1, 3] = -np.dot(up, self.pos)
+        view[2, 3] = np.dot(forward, self.pos)
         
         return view
 

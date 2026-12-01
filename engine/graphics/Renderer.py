@@ -4,10 +4,10 @@ import moderngl
 
 # UIRenderer
 class UIRenderer:
-    def __init__(self, ctx, program, window_size):
+    def __init__(self, ctx, program, body_size):
         self.ctx = ctx
         self.program = program
-        self.window_size = window_size
+        self.body_size = body_size
 
         # Rectangle vertices (normalized 0 to 1)
         vertices = np.array([0, 0, 1, 0, 1, 1, 0, 1], dtype='f4')
@@ -16,7 +16,7 @@ class UIRenderer:
         self.vbo = ctx.buffer(vertices.tobytes())
         self.ibo = ctx.buffer(indices.tobytes())
         self.vao = ctx.vertex_array(
-            program,
+            self.program,
             [(self.vbo, '2f', 'in_position')],
             index_buffer=self.ibo
         )
@@ -39,7 +39,6 @@ class UIRenderer:
     def draw_border(self, position, size, color, thickness):
         x, y = position
         width, height = size
-
         # Top
         self.draw_rect((x, y), (width, thickness), color)
         # Bottom
@@ -53,10 +52,14 @@ class UIRenderer:
         if not getattr(element, 'visible', True):
             return
         if hasattr(element, 'bg_color') and element.bg_color is not None:
-            self.draw_rect(element.position, element.size, element.bg_color)
+            self.draw_rect(
+                element.pos, 
+                element.size, 
+                element.bg_color
+            )
         if getattr(element, 'border_width', 0) > 0:
             self.draw_border(
-                element.position,
+                element.pos,
                 element.size,
                 element.border_color,
                 element.border_width
@@ -64,15 +67,12 @@ class UIRenderer:
         for child in element.children.values():
             self.render_element(child)
 
-    def render(self, ui):
-        width, height = self.window_size
+    def render(self, element):
+        width, height = self.body_size
         self.program['projection'].write(
             self.orthographic(width, height).T.astype('f4').tobytes()
         )
-        # UI should render over the 3D scene
-        self.ctx.disable(moderngl.DEPTH_TEST)
-        self.render_element(ui.root)
-        self.ctx.enable(moderngl.DEPTH_TEST)
+        self.render_element(element)
 
     def release(self):
         self.vao.release()

@@ -1,7 +1,7 @@
 # RGB values
 # Using CSS named color constant values
 
-color_constants =  {
+color_constants = {
     # Basic colors
     'BLACK':    (0, 0, 0),
     'SILVER':   (192, 192, 192),

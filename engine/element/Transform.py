@@ -2,6 +2,20 @@ import numpy as np
 import math
 
 
+# Transform
+class Transform:
+    def __init__(self):
+        self.position = np.zeros(3, dtype=np.float32)
+        self.rotation = np.zeros(3, dtype=np.float32)
+        self.scale = np.ones(3, dtype=np.float32)
+
+    def matrix(self):
+        return compose(self.position, self.rotation, self.scale)
+
+
+
+# Helper functions
+
 def identity():
     return np.eye(4, dtype=np.float32)
 

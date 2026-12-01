@@ -1,3 +1,4 @@
+# Layout
 class Layout:
     def __init__(self):
         self._type = 'NONE'
@@ -6,12 +7,14 @@ class Layout:
         return f"Layout(type = '{self._type})'"
 
 
+# FreeLayout
 class FreeLayout(Layout):
     def __init__(self):
         super().__init__()
         self._type = 'FREE'
 
 
+# GridLayout
 class GridLayout(Layout):
     def __init__(self, dims):
         super().__init__()
@@ -24,6 +27,7 @@ class GridLayout(Layout):
             raise ValueError('Grid layout should be given dimensions with values greater than 0.')
 
 
+# CenteredLayout
 class CenteredLayout(Layout):
     def __init__(self):
         super().__init__()
