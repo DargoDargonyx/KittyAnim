@@ -1,4 +1,4 @@
-VERTEX_SHADER = """
+PHYSICS_VERTEX_SHADER = """
     #version 330
 
     uniform mat4 model;
@@ -21,7 +21,7 @@ VERTEX_SHADER = """
 """
 
 
-FRAGMENT_SHADER = """
+PHYSICS_FRAGMENT_SHADER = """
     #version 330
 
     uniform vec3 object_color;

@@ -69,6 +69,7 @@ class UIRenderer:
 
     def render(self, element):
         width, height = self.body_size
+        self.ctx.viewport = (0, 0, width, height)
         self.program['projection'].write(
             self.orthographic(width, height).T.astype('f4').tobytes()
         )

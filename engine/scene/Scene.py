@@ -63,8 +63,10 @@ class Scene:
         # PhysicsContext
         self.physics_context = PhysicsContext(
             ctx=self.ctx,
-            pos=(self.body_x, self.body_y),
-            size=(self.body_w, self.body_h),
+            pos=(self.body_x + self.body.border_width, 
+                 self.body_y + self.body.border_width),
+            size=(self.body_w - (self.body.border_width * 2), 
+                  self.body_h - (self.body.border_width * 2)),
             label='TestContext'
         )
 
@@ -102,15 +104,16 @@ class Scene:
         self._update_element(self.physics_context, dt)
 
     def render(self):
+        self.ctx.clear(0.15, 0.15, 0.18)
         window_size = pygame.display.get_window_size()
         self.ctx.viewport = (
-            0, 0,
+            0, 
+            0,
             window_size[0],
             window_size[1]
         )
-        self.ctx.disable(moderngl.DEPTH_TEST)
-        self.ui_renderer.render(self.body)
         self.ui_renderer.render(self.sidebar)
+        self.ui_renderer.render(self.body)
         self.physics_context.render()
 
     def present(self):

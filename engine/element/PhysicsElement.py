@@ -35,8 +35,8 @@ class PhysicsContext(Element):
 
     def compile_shaders(self):
         self.program = self.ctx.program(
-            vertex_shader=VERTEX_SHADER,
-            fragment_shader=FRAGMENT_SHADER
+            vertex_shader=PHYSICS_VERTEX_SHADER,
+            fragment_shader=PHYSICS_FRAGMENT_SHADER
         )
         self.renderer = PhysicsRenderer(self.ctx, self.program)
 
@@ -45,14 +45,14 @@ class PhysicsContext(Element):
             child.update(dt)
 
     def render(self):
-        x, y = self.pos
-        width, height = self.size
-        window_width, window_height = pygame.display.get_window_size()
-        gl_y = window_height - y - height
-        self.ctx.viewport = (x, gl_y, width, height)
+        self.ctx.viewport = (
+            self.pos[0], 
+            self.pos[1], 
+            self.size[0],
+            self.size[1]
+        )
 
         self.ctx.enable(moderngl.DEPTH_TEST)
-        self.ctx.clear(0.08, 0.09, 0.13, depth=1.0)
         view = self.camera.view_matrix()
         projection = self.camera.projection_matrix(self.size[0] / self.size[1])
 
@@ -63,6 +63,7 @@ class PhysicsContext(Element):
 
         for _, child in self.children.items():
             self.renderer.render_element(child)
+        self.ctx.disable(moderngl.DEPTH_TEST)
 
 
 # PhysicsElement
