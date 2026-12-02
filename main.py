@@ -18,7 +18,7 @@ def init_test_scene(scene):
     )
     scene.physics_context.adopt_child(plane)
     # Create ball
-    ball_color = (0.1, 0.4, 1.0)
+    ball_color = (0.6, 0, 0.8)
     ball_material = PhysicsMaterial(ball_color)
     ball = Ball(
         scene.ctx,
@@ -26,12 +26,13 @@ def init_test_scene(scene):
         ball_color,
         ball_material,
         label='MyBall',
-        radius=1.0,
+        radius=2.0,
         segments=48,
         rings=24
     )
-    ball.transform.position = np.array([0, 4, 0], dtype='f4')
+    ball.transform.position = np.array([0, 10, 0], dtype='f4')
     ball.transform.scale = np.array([1, 1, 1], dtype='f4')
+    scene.ball = ball
     scene.physics_context.adopt_child(ball)
 
 
@@ -45,6 +46,7 @@ def main():
     while scene.running:
         dt = scene.tick()
         scene.process_events()
+
         # Update
         scene.update(dt)
         # Render
