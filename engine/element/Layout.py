@@ -16,15 +16,18 @@ class FreeLayout(Layout):
 
 # GridLayout
 class GridLayout(Layout):
-    def __init__(self, dims):
+    def __init__(self):
         super().__init__()
         self._type = 'GRID'
-        self.dims = dims
         # Check dimension formatting
         if len(self.dims) != 2:
             raise ValueError('Grid layout dimensions should be a tuple of length 2.')
         if self.dims[0] < 1 or self.dims[1] < 1:
             raise ValueError('Grid layout should be given dimensions with values greater than 0.')
+
+    def 
+
+
 
 
 # CenteredLayout

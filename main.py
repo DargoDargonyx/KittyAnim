@@ -41,12 +41,11 @@ def main():
     scene = Scene(window_size=(800, 600))
     scene.compile_shaders()
     init_test_scene(scene)
-
+    
     # Main loop
     while scene.running:
         dt = scene.tick()
         scene.process_events()
-
         # Update
         scene.update(dt)
         # Render
